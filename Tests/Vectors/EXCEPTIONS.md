@@ -23,12 +23,12 @@ The Swift translation:
 - `StatsDDialectTests.swift` covers cross-cutting dialect rejection
   paths (tags-on-Etsy, histogram-on-Etsy, distribution-on-Etsy).
 
-## Out of scope for v0.1 (no Swift counterpart)
+## Out of scope (no Swift counterpart)
 
-- Service checks (`_sc|<name>|<status>|...`) — DogStatsD only. Defer to v0.2.
+- Service checks (`_sc|<name>|<status>|...`) — DogStatsD only. A later minor release may add it.
 - Events (`_e{<title-len>,<text-len>}:<title>|<text>|...`) — DogStatsD only.
-  Multi-line, character-counted format. Defer to v0.2.
-- UDP transport. Caller wires `sendto()` / NIO / etc. v0.1 is encoder-only.
+  Multi-line, character-counted format. A later minor release may add it.
+- UDP transport. Caller wires `sendto()` / NIO / etc. This package is encoder-only.
 - Aggregation, batching, sampling decisions, MTU enforcement. Caller policy.
 
 ## Refresh
