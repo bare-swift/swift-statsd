@@ -19,6 +19,12 @@ let package = Package(
             name: "StatsD",
             dependencies: [
                 .product(name: "Bytes", package: "swift-bytes")
+            ],
+            linkerSettings: [
+                // Double.rounded() lowers to libm's round/rint/floor/ceil/trunc.
+                // Without Foundation nothing else links libm on Linux, so an
+                // executable that uses StatsD fails to link (RFC-0058).
+                .linkedLibrary("m", .when(platforms: [.linux, .android]))
             ]
         ),
         .testTarget(

@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Executables that use the package now link on Linux: the target links `libm`, which `Double.rounded()` needs and nothing else provides without Foundation. Found by the ecosystem link check ([RFC-0058](https://github.com/bare-swift/bare-swift/blob/main/rfcs/0058-ci-integrity.md)).
+
 ## [1.0.1] - 2026-12-20
 
 ### Changed
